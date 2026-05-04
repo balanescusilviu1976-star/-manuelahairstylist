@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manuela Hair Stylist — Book Online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --pk:#ec4899;--pk2:#db2777;--pk3:#f472b6;
+  --r50:#fff5f8;--r100:#fce7f3;--r200:#fbcfe8;
+  --serif:'Cormorant Garamond',serif;--sans:'Jost',sans-serif;
+  --pink:#f9a8c9;--pink2:#f472b6;--pink3:#ec4899;--pink4:#db2777;
+  --rose50:#fff1f5;--rose100:#ffe4ec;--rose200:#fecdd9;
+  --n50:#fafaf9;--n100:#f5f5f4;--n200:#e7e5e4;--n300:#d6d3d1;--n400:#a8a29e;--n500:#78716c;--n700:#44403c;--n900:#1c1917;
+  --white:#ffffff;
+  --shadow-sm:0 1px 3px rgba(236,72,153,0.08),0 1px 2px rgba(0,0,0,0.04);
+  --shadow:0 4px 16px rgba(236,72,153,0.12),0 2px 6px rgba(0,0,0,0.06);
+  --r:10px;--rl:16px;--rxl:24px;
+  --fd:'Playfair Display',serif;--fb:'DM Sans',sans-serif;
+}
+body{font-family:var(--fb);background:var(--rose50);color:var(--n900);min-height:100vh;-webkit-font-smoothing:antialiased}
+.page{max-width:800px;margin:0 auto;padding:1.5rem 1rem 3rem}
+.hdr{text-align:center;padding:2.5rem 1rem 2rem;position:relative}
+.hdr::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:1px;height:32px;background:linear-gradient(to bottom,transparent,var(--pink2))}
+.hdr-mono{font-size:10px;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--pink3);margin-bottom:.75rem}
+.hdr-name{font-family:var(--fd);font-size:clamp(28px,5vw,42px);font-weight:400;color:var(--n900);line-height:1.15;margin-bottom:.4rem}
+.hdr-name span{color:var(--pink3)}
+.hdr-tag{font-size:13px;color:var(--n500);margin-bottom:1.25rem;letter-spacing:.03em}
+.hdr-url a{font-size:12px;color:var(--pink3);text-decoration:none;border-bottom:1px solid var(--rose200);padding-bottom:1px}
+.hdr-url a:hover{border-color:var(--pink3)}
+.hdr-divider{width:48px;height:1px;background:linear-gradient(to right,transparent,var(--pink2),transparent);margin:1.25rem auto}
+.crow{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:.5rem}
+.cbtn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:50px;font-size:12px;font-weight:500;text-decoration:none;border:1.5px solid var(--rose200);color:var(--n500);background:var(--white);transition:all .2s;cursor:pointer;font-family:var(--fb)}
+.cbtn:hover{border-color:var(--pink2);color:var(--pink4);transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+.cbtn.wa{border-color:#bbf7d0;color:#15803d;background:#f0fdf4}
+.cbtn.wa:hover{border-color:#86efac;background:#dcfce7}
+.tabs-wrap{background:var(--white);border-radius:var(--rxl);padding:5px;box-shadow:var(--shadow-sm);border:1px solid var(--rose100);display:flex;gap:3px;margin-bottom:1.5rem}
+.tab{flex:1;padding:10px 8px;font-size:12px;font-weight:500;cursor:pointer;color:var(--n400);border-radius:var(--rl);transition:all .2s;text-align:center;font-family:var(--fb);border:none;background:none}
+.tab:hover{color:var(--n700);background:var(--rose50)}
+.tab.on{color:var(--pink4);background:var(--rose100);font-weight:600}
+.card{background:var(--white);border:1px solid var(--rose100);border-radius:var(--rl);padding:1.25rem;margin-bottom:1rem;box-shadow:var(--shadow-sm)}
+.lbl{font-size:10px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--pink3);margin-bottom:.6rem}
+input,select,textarea{background:var(--white);border:1.5px solid var(--n200);border-radius:var(--r);padding:10px 12px;font-size:13px;color:var(--n900);font-family:var(--fb);width:100%;transition:all .2s;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--pink2);box-shadow:0 0 0 3px rgba(244,114,182,0.12)}
+input::placeholder,textarea::placeholder{color:var(--n400)}
+textarea{resize:vertical;min-height:72px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.fg.full{grid-template-columns:1fr}
+.flbl{font-size:11px;font-weight:500;color:var(--n500);margin-bottom:4px;letter-spacing:.02em}
+.btn{padding:10px 20px;border-radius:50px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--fb);transition:all .2s;display:inline-flex;align-items:center;gap:7px;text-decoration:none;border:none;letter-spacing:.02em}
+.btn:active{transform:scale(.97)}
+.btn-ghost{border:1.5px solid var(--n200);background:transparent;color:var(--n700)}
+.btn-ghost:hover{border-color:var(--n300);background:var(--n50)}
+.btn-pink{background:linear-gradient(135deg,var(--pink3),var(--pink4));color:var(--white);box-shadow:0 4px 14px rgba(236,72,153,0.35)}
+.btn-pink:hover{box-shadow:0 6px 20px rgba(236,72,153,0.45);transform:translateY(-1px)}
+.btn-pink:disabled{opacity:.4;cursor:default;pointer-events:none;box-shadow:none;transform:none}
+.btn-wa2{background:linear-gradient(135deg,#22c55e,#16a34a);color:var(--white);box-shadow:0 4px 14px rgba(34,197,94,0.35);width:100%;justify-content:center}
+.btn-wa2:hover{box-shadow:0 6px 20px rgba(34,197,94,0.45);transform:translateY(-1px)}
+.btn-del{border:1.5px solid #fecdd9;background:transparent;color:#e11d48;padding:5px 10px;font-size:12px;border-radius:50px}
+.btn-del:hover{background:#fff1f5}
+.btn-sm{padding:6px 12px;font-size:12px}
+.stepper{display:flex;margin-bottom:1.5rem;background:var(--white);border:1px solid var(--rose100);border-radius:var(--rl);overflow:hidden;box-shadow:var(--shadow-sm)}
+.stp{flex:1;padding:10px 4px;text-align:center;font-size:11px;font-weight:500;color:var(--n400);background:transparent;border-right:1px solid var(--rose100);transition:all .2s}
+.stp:last-child{border-right:none}
+.stp.act{background:linear-gradient(135deg,var(--pink3),var(--pink4));color:var(--white);font-weight:600}
+.stp.done{background:var(--rose100);color:var(--pink4)}
+.cal-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem}
+.cal-nav-month{font-family:var(--fd);font-size:16px;font-weight:400;color:var(--n900)}
+.cgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:.75rem}
+.cdn{text-align:center;font-size:10px;font-weight:600;color:var(--n400);padding:4px 0;letter-spacing:.08em;text-transform:uppercase}
+.cd{text-align:center;padding:8px 2px;font-size:13px;border-radius:var(--r);cursor:pointer;color:var(--n700);transition:all .15s;user-select:none}
+.cd:hover:not(.off):not(.past):not(.empty){background:var(--rose100);color:var(--pink4)}
+.cd.sel{background:linear-gradient(135deg,var(--pink3),var(--pink4));color:var(--white);font-weight:600;box-shadow:0 2px 8px rgba(236,72,153,0.35)}
+.cd.today{font-weight:700;color:var(--pink3)}
+.cd.past,.cd.off{color:var(--n300);cursor:default}
+.cd.hasb{background:var(--rose50);color:var(--pink3);font-weight:600;border:1px solid var(--rose200)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:6px}
+.slot{padding:8px 4px;border-radius:var(--r);font-size:12px;font-weight:500;text-align:center;border:1.5px solid var(--n200);color:var(--n700);cursor:pointer;transition:all .15s;background:var(--white)}
+.slot:hover:not(.na){border-color:var(--pink2);color:var(--pink4);background:var(--rose50)}
+.slot.sel{background:linear-gradient(135deg,var(--pink3),var(--pink4));color:var(--white);border-color:transparent;box-shadow:0 2px 8px rgba(236,72,153,0.3)}
+.slot.na{background:var(--n50);color:var(--n300);border-color:var(--n100);cursor:default}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:12px;margin-bottom:1rem}
+.svc-card{background:var(--wh);border:1px solid var(--r100);border-radius:var(--rl);padding:1.15rem;cursor:pointer;transition:all .22s;position:relative;overflow:hidden}
+.svc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--r200),var(--pk3));opacity:0;transition:opacity .22s}
+.svc-card:hover{border-color:var(--r200);box-shadow:0 6px 20px rgba(219,39,119,.12);transform:translateY(-2px)}
+.svc-card:hover::before,.svc-card.sel::before{opacity:1}
+.svc-card.sel{border-color:var(--pk);background:linear-gradient(145deg,var(--r50),var(--wh));box-shadow:0 6px 20px rgba(219,39,119,.12)}
+.svc-card.sel::before{background:linear-gradient(90deg,var(--pk),var(--pk3))}
+.svc-check{position:absolute;top:10px;right:10px;width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,var(--pk),var(--pk2));display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s}
+.svc-card.sel .svc-check{opacity:1}
+.svc-nm{font-family:var(--serif);font-size:15px;font-weight:500;color:var(--n900);margin-bottom:5px;line-height:1.35;padding-right:22px}
+.svc-dur{font-size:10px;color:var(--n400);letter-spacing:.1em;text-transform:uppercase;font-weight:500;margin-bottom:10px}
+.svc-line{height:1px;background:linear-gradient(90deg,var(--r100),transparent);margin-bottom:10px}
+.svc-pr{font-family:var(--serif);font-size:22px;font-weight:400;color:var(--pk2);letter-spacing:.02em}
+.svc-book-btn{display:block;width:100%;margin-top:10px;padding:7px 0;border-radius:50px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;font-family:var(--sans);border:1.5px solid var(--pk);color:var(--pk2);background:transparent;transition:all .2s}
+.svc-book-btn:hover{background:var(--pk);color:#fff}
+.svc-card.sel .svc-book-btn{background:var(--pk);color:#fff;border-color:var(--pk)}
+.srow{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rose50);cursor:pointer;transition:all .15s}
+.srow:last-child{border-bottom:none}
+.srow:hover{background:var(--rose50);padding-left:8px;padding-right:8px;margin:0 -8px;width:calc(100% + 16px);border-radius:var(--r)}
+.srow.sel{background:var(--rose100);padding:12px 10px;margin:0 -10px;width:calc(100% + 20px);border-radius:var(--r);border-bottom:none}
+.srow.sel .snm{color:var(--pink4)}
+.snm{flex:1;font-size:13px;font-weight:500;color:var(--n900)}
+.sdur{font-size:12px;color:var(--n400);white-space:nowrap}
+.spr{font-size:13px;font-weight:600;color:var(--pink4);min-width:42px;text-align:right;white-space:nowrap}
+.sr{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-bottom:1px solid var(--rose50)}
+.sr:last-child{border-bottom:none}
+.sr span:first-child{color:var(--n500)}
+.sr span:last-child{font-weight:500;color:var(--n900);text-align:right;max-width:65%}
+.brow{padding:12px 0;border-bottom:1px solid var(--rose50);display:flex;justify-content:space-between;align-items:start;gap:10px}
+.brow:last-child{border-bottom:none}
+.bnm{font-size:14px;font-weight:600;color:var(--n900)}
+.bmeta{font-size:12px;color:var(--n500);margin-top:3px;line-height:1.5}
+.badge{display:inline-block;font-size:10px;font-weight:600;padding:3px 10px;border-radius:50px;letter-spacing:.05em;text-transform:uppercase}
+.b-ok{background:var(--rose100);color:var(--pink4)}
+.b-past{background:var(--n100);color:var(--n400)}
+.b-own{background:#dbeafe;color:#1d4ed8}
+.b-sta{background:var(--rose100);color:var(--pink4)}
+.leg{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:.75rem}
+.li{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--n500)}
+.ld{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+.cmsgs{display:flex;flex-direction:column;gap:10px;max-height:320px;overflow-y:auto;padding:4px 0}
+.cmsg{max-width:82%;padding:10px 14px;border-radius:var(--rl);font-size:13px;line-height:1.6}
+.ms{background:var(--rose50);color:var(--n900);align-self:flex-start;border-bottom-left-radius:4px;border:1px solid var(--rose100)}
+.mu{background:linear-gradient(135deg,var(--pink3),var(--pink4));color:var(--white);align-self:flex-end;border-bottom-right-radius:4px}
+.lwrap{min-height:360px;display:flex;align-items:center;justify-content:center;padding:2rem 1rem}
+.lcard{background:var(--white);border:1px solid var(--rose100);border-radius:var(--rxl);padding:2.5rem 2rem;width:100%;max-width:380px;box-shadow:var(--shadow)}
+.lcard-title{font-family:var(--fd);font-size:22px;font-weight:400;color:var(--n900);text-align:center;margin-bottom:4px}
+.lcard-sub{font-size:12px;color:var(--n400);text-align:center;margin-bottom:1.5rem}
+.lerr{background:#fff1f5;color:#e11d48;border:1px solid #fecdd9;border-radius:var(--r);padding:8px 12px;font-size:12px;margin-bottom:.75rem;display:none}
+.lsuc{background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0;border-radius:var(--r);padding:8px 12px;font-size:12px;margin-bottom:.75rem;display:none}
+.ubar{display:flex;align-items:center;gap:8px;margin-bottom:1.25rem;padding:10px 16px;background:var(--white);border-radius:var(--rl);border:1px solid var(--rose100);box-shadow:var(--shadow-sm);flex-wrap:wrap}
+.sbar{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--n500);flex:1}
+.sdot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.sdot.ok{background:#22c55e}
+.sdot.loading{background:#f59e0b;animation:pulse 1s infinite}
+.sdot.err{background:#ef4444}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.notice{background:#fffbeb;border:1px solid #fde68a;border-radius:var(--r);padding:10px 14px;font-size:12px;color:#92400e;margin-bottom:1rem}
+.dchips{display:flex;gap:6px;flex-wrap:wrap}
+.dchip{padding:6px 14px;border-radius:50px;font-size:12px;font-weight:500;cursor:pointer;border:1.5px solid var(--n200);color:var(--n500);background:var(--white);user-select:none;transition:all .15s}
+.dchip:hover{border-color:var(--pink2);color:var(--pink3)}
+.dchip.on{background:linear-gradient(135deg,var(--pink3),var(--pink4));color:var(--white);border-color:transparent;box-shadow:0 2px 8px rgba(236,72,153,0.25)}
+.asvc{display:flex;gap:6px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rose50)}
+.asvc:last-child{border-bottom:none}
+.asvc input{border:1.5px solid var(--n200);background:var(--white);padding:6px 10px;border-radius:var(--r);font-size:13px}
+.asvc input:focus{border-color:var(--pink2);box-shadow:0 0 0 3px rgba(244,114,182,0.1)}
+.saved-badge{font-size:10px;font-weight:600;background:var(--rose100);color:var(--pink4);padding:3px 10px;border-radius:50px;margin-left:8px;display:none;letter-spacing:.05em;text-transform:uppercase}
+.wab{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:1px solid #bbf7d0;border-radius:var(--rl);padding:1.1rem;margin-bottom:1rem;display:flex;gap:12px;align-items:start}
+.wac{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#22c55e,#16a34a);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.success-icon{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--rose100),var(--rose200));display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem}
+.empty{text-align:center;padding:2.5rem;font-size:13px;color:var(--n400)}
+.notice-info{background:var(--rose50);border:1px solid var(--rose200);border-radius:var(--r);padding:10px 14px;font-size:12px;color:var(--pink4);margin-bottom:1rem}
+@media(max-width:520px){.fg{grid-template-columns:1fr}.sgrid{grid-template-columns:repeat(auto-fill,minmax(62px,1fr))}.tab{padding:9px 6px;font-size:11px}.page{padding:1rem .75rem 3rem}}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="hdr">
+  <div class="hdr-mono">Banbury · UK</div>
+  <h1 class="hdr-name">Manuela <span>Hair</span> Stylist</h1>
+  <p class="hdr-tag">Professional hairdressing &amp; styling</p>
+  <div class="hdr-url"><a href="https://www.manuelahairstylist.co.uk" target="_blank">manuelahairstylist.co.uk</a></div>
+  <div class="hdr-divider"></div>
+  <div class="crow">
+    <a class="cbtn" href="tel:07508872237"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.61 4.38 2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.15 6.15l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 17z"/></svg>Call</a>
+    <a class="cbtn" href="sms:07508872237"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>SMS</a>
+    <a class="cbtn wa" href="https://wa.me/447508872237" target="_blank"><svg width="13" height="13" viewBox="0 0 24 24" fill="#16a34a"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>WhatsApp</a>
+    <a class="cbtn" href="/cdn-cgi/l/email-protection#630f0c111a520e020d231a020b0c0c4d000c0e"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Email</a>
+  </div>
+</div>
+
+<div id="pub">
+  <div class="tabs-wrap" id="pub-tabs">
+    <div class="tab on" onclick="showPub('book')">Book appointment</div>
+    <div class="tab" onclick="showPub('chat')">Chat with us</div>
+    <div class="tab" onclick="showPub('login')">Staff login</div>
+  </div>
+  <div id="pub-book"></div>
+  <div id="pub-chat" style="display:none"></div>
+  <div id="pub-login" style="display:none"></div>
+</div>
+
+<div id="staff" style="display:none">
+  <div class="ubar">
+    <div class="sbar"><div class="sdot loading" id="sdot"></div><span id="stxt">Connecting…</span></div>
+    <span id="u-name" style="font-size:12px;color:#78716c"></span>
+    <span id="u-badge" class="badge"></span>
+    <button class="btn btn-ghost btn-sm" onclick="logout()">Sign out</button>
+  </div>
+  <div class="tabs-wrap" id="st-tabs">
+    <div class="tab on" onclick="showStaff('appts')">Appointments</div>
+    <div class="tab" onclick="showStaff('admin')">Salon admin</div>
+  </div>
+  <div id="st-appts"></div>
+  <div id="st-admin" style="display:none"></div>
+</div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+var JB_BIN='69b586b4c3097a1dd5253477';
+var JB_KEY='$2a$10$bZRL.znkCYlfOB1JKFWvQeqlnRkqYTDqiTsLUlhTu7hB8cFh2PanO';
+var JB_URL='https://api.jsonbin.io/v3/b/'+JB_BIN;
+var RESET_PIN='26@61968manuel@carmen';
+var WA_NUM='447508872237';
+var SALON='Manuela Hair Stylist';
+var DAYS_S=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+var DAYS_F=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+var DEFAULT_SERVICES=[
+  {id:1,name:'Ladies Dry Haircut - Short Hair',dur:30,price:'£30'},
+  {id:2,name:'Ladies Dry Haircut - Medium/Long Hair Straight Line Cut',dur:40,price:'£35'},
+  {id:3,name:'Ladies Wash, Haircut & Blow Dry + Moisture Boost - Short Hair',dur:40,price:'£40'},
+  {id:4,name:'Ladies Wash, Haircut & Blow Dry + Moisture Boost - Bob Hair',dur:50,price:'£45'},
+  {id:5,name:'Ladies Wash, Haircut & Blow Dry + Moisture Boost - Medium Hair',dur:55,price:'£50'},
+  {id:6,name:'Ladies Wash, Haircut & Blow Dry + Moisture Boost - Long Hair',dur:60,price:'£55'},
+  {id:7,name:'Ladies Wash, Haircut & Blow Dry + Moisture Boost - Extra Long & Thick',dur:70,price:'£60'},
+  {id:8,name:'Ladies Wash & Blow Dry + Moisture Boost - Short Hair',dur:30,price:'£35'},
+  {id:9,name:'Ladies Wash & Blow Dry + Moisture Boost - Bob Hair',dur:40,price:'£40'},
+  {id:10,name:'Ladies Wash & Blow Dry + Moisture Boost - Medium Hair',dur:45,price:'£45'},
+  {id:11,name:'Ladies Wash & Blow Dry + Moisture Boost - Long Hair',dur:50,price:'£50'},
+  {id:12,name:'Ladies Wash & Blow Dry + Moisture Boost - Extra Long & Thick',dur:60,price:'£55'},
+  {id:13,name:'⚠ All Colouring Services Require A Patch Test 48 Hours Prior',dur:0,price:'—'},
+  {id:14,name:'Root Tint - Short Hair + Haircut, Blow Dry & Bonding Treatment',dur:120,price:'£65'},
+  {id:15,name:'Root Tint OR 15 Foil - Bob Hair + Haircut, Blow Dry & Bonding',dur:140,price:'£70'},
+  {id:16,name:'Root Tint OR 15 Foil - Medium Hair + Haircut, Blow Dry & Bonding',dur:150,price:'£75'},
+  {id:17,name:'Root Tint OR 15 Foil - Long Hair + Haircut, Blow Dry & Bonding',dur:160,price:'£85'},
+  {id:18,name:'Root Tint OR 15 Foil - Long & Thick Hair + Haircut, Blow Dry & Bonding',dur:170,price:'£100'},
+  {id:19,name:'Root Tint & 15 Foil - Bob Hair + Haircut, Blow Dry & Bonding',dur:180,price:'£100'},
+  {id:20,name:'Root Tint & 15 Foil - Medium Hair + Haircut, Blow Dry & Bonding',dur:190,price:'£110'},
+  {id:21,name:'Root Tint & 15 Foil - Long Hair + Haircut, Blow Dry & Bonding',dur:200,price:'£120'},
+  {id:22,name:'Root Tint & 15 Foil - Very Long Hair + Haircut, Blow Dry & Bonding',dur:210,price:'£130'},
+  {id:23,name:'Root Tint & 15 Foil - Very Long & Thick Hair + Haircut, Blow Dry & Bonding',dur:220,price:'£140'},
+  {id:24,name:'Full Head Tint - Short Hair + Haircut, Blow Dry & Bonding',dur:130,price:'£75'},
+  {id:25,name:'Full Head Tint - Bob Hair + Haircut, Blow Dry & Bonding',dur:140,price:'£80'},
+  {id:26,name:'Full Head Tint - Medium Hair + Haircut, Blow Dry & Bonding',dur:150,price:'£85'},
+  {id:27,name:'Full Head Tint - Long Hair + Haircut, Blow Dry & Bonding',dur:160,price:'£90'},
+  {id:28,name:'Full Head Tint - Very Long Hair + Haircut, Blow Dry & Bonding',dur:170,price:'£95'},
+  {id:29,name:'Full Head Tint - Very Long & Thick Hair + Haircut, Blow Dry & Bonding',dur:180,price:'£110'},
+  {id:30,name:'Full Head Highlights & Toner - Short Hair + Haircut, Blow Dry & Bonding',dur:160,price:'£120'},
+  {id:31,name:'Full Head Highlights & Toner - Bob Hair + Haircut, Blow Dry & Bonding',dur:170,price:'£135'},
+  {id:32,name:'Full Head Highlights & Toner - Medium Hair + Haircut, Blow Dry & Bonding',dur:180,price:'£145'},
+  {id:33,name:'Full Head Highlights & Toner - Long Hair + Haircut, Blow Dry & Bonding',dur:190,price:'£165'},
+  {id:34,name:'Full Head Highlights & Toner - Very Long Hair + Haircut, Blow Dry & Bonding',dur:200,price:'£170'},
+  {id:35,name:'Full Head Highlights & Toner - Very Long & Thick + Haircut, Blow Dry & Bonding',dur:220,price:'£185'},
+  {id:36,name:'Half Head Highlights & Toner - Bob Hair + Haircut, Blow Dry & Bonding',dur:150,price:'£115'},
+  {id:37,name:'Half Head Highlights & Toner - Medium Hair + Haircut, Blow Dry & Bonding',dur:160,price:'£120'},
+  {id:38,name:'Half Head Highlights & Toner - Medium Hair (Long) + Haircut, Blow Dry & Bonding',dur:170,price:'£125'},
+  {id:39,name:'Half Head Highlights & Toner - Long Hair + Haircut, Blow Dry & Bonding',dur:180,price:'£130'},
+  {id:40,name:'Half Head Highlights & Toner - Very Long Hair + Haircut, Blow Dry & Bonding',dur:190,price:'£135'},
+  {id:41,name:'Half Head Highlights & Toner - Very Long Hair (Thick) + Haircut, Blow Dry & Bonding',dur:200,price:'£140'},
+  {id:42,name:'Half Head Highlights & Toner - Very Long & Thick + Haircut, Blow Dry & Bonding',dur:210,price:'£150'},
+  {id:43,name:'Full Head Highlights + Root Colour - Short Hair + Haircut, Blow Dry & Bonding',dur:170,price:'£140'},
+  {id:44,name:'Full Head Highlights + Root Colour - Bob Hair + Haircut, Blow Dry & Bonding',dur:180,price:'£145'},
+  {id:45,name:'Full Head Highlights + Root Colour - Medium Hair + Haircut, Blow Dry & Bonding',dur:190,price:'£150'},
+  {id:46,name:'Full Head Highlights + Root Colour - Long Hair + Haircut, Blow Dry & Bonding',dur:200,price:'£160'},
+  {id:47,name:'Full Head Highlights + Root Colour - Very Long Hair + Haircut, Blow Dry & Bonding',dur:220,price:'£170'},
+  {id:48,name:'Full Head Highlights + Root Colour - Very Long & Thick + Haircut, Blow Dry & Bonding',dur:240,price:'£180'},
+  {id:49,name:'Balayage - Bob Hair + Toner, Haircut, Blow Dry & Bonding',dur:180,price:'£140'},
+  {id:50,name:'Balayage - Medium Hair + Toner, Haircut, Blow Dry & Bonding',dur:190,price:'£145'},
+  {id:51,name:'Balayage - Long Hair + Toner, Haircut, Blow Dry & Bonding',dur:210,price:'£155'},
+  {id:52,name:'Balayage - Very Long Hair + Toner, Haircut, Blow Dry & Bonding',dur:230,price:'£165'},
+  {id:53,name:'Balayage - Very Long & Thick + Toner, Haircut, Blow Dry & Bonding',dur:250,price:'£170'},
+  {id:54,name:'Add Olaplex',dur:1,price:'£30'},
+  {id:55,name:'Ladies Keratin Smoothing Treatment - Bob Hair',dur:160,price:'£120'},
+  {id:56,name:'Ladies Keratin Smoothing Treatment - Medium Hair',dur:170,price:'£140'},
+  {id:57,name:'Ladies Keratin Smoothing Treatment - Long Hair',dur:190,price:'£160'},
+  {id:58,name:'Ladies Keratin Smoothing Treatment - Very Long Hair',dur:210,price:'£170'},
+  {id:59,name:'Ladies Keratin Smoothing Treatment - Very Long & Thick Hair',dur:230,price:'£190'},
+  {id:60,name:'Ladies Hair Perming - Short Hair + Haircut & Finish',dur:140,price:'£115'},
+  {id:61,name:'Ladies Hair Perming - Medium Hair + Haircut & Finish',dur:160,price:'£130'},
+  {id:62,name:'Ladies Hair Perming - Long Hair + Haircut & Finish',dur:170,price:'£150'},
+  {id:63,name:'Olaplex Reconstructing Hair Treatment',dur:30,price:'—'}
+];
+
+var DEFAULT_CFG={
+  services:DEFAULT_SERVICES,
+  schedule:{days:[0,1,2,3,4,5],startHour:9,endHour:18,stepMin:30,blocked:[]},
+  accounts:[
+    {u:'silviu0809',p:'Manuel@2605',role:'owner',name:'Silviu'},
+    {u:'Manuela',p:'Manuel@2605',role:'staff',name:'Manuela'}
+  ]
+};
+
+function lsGet(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null;}catch(e){return null;}}
+function lsSave(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+
+var cfg=lsGet('mhs_cfg6')||JSON.parse(JSON.stringify(DEFAULT_CFG));
+var bookings=lsGet('mhs_bk6')||[];
+var session=null,chatHistory=[],chatBusy=false,syncTimer=null;
+var bk=newBk();
+var aCal={y:new Date().getFullYear(),m:new Date().getMonth(),sel:null};
+
+if(!cfg.services)cfg.services=JSON.parse(JSON.stringify(DEFAULT_SERVICES));
+if(!cfg.schedule)cfg.schedule=JSON.parse(JSON.stringify(DEFAULT_CFG.schedule));
+if(!cfg.schedule.blocked)cfg.schedule.blocked=[];
+if(!cfg.schedule.days)cfg.schedule.days=[0,1,2,3,4,5];
+if(!cfg.accounts)cfg.accounts=JSON.parse(JSON.stringify(DEFAULT_CFG.accounts));
+if(!Array.isArray(bookings))bookings=[];
+
+function newBk(){return{step:1,svcId:null,date:null,slot:null,name:'',email:'',phone:'',notes:'',cy:new Date().getFullYear(),cm:new Date().getMonth()};}
+
+async function jbGet(){
+  try{var r=await fetch(JB_URL+'/latest',{headers:{'X-Master-Key':JB_KEY,'X-Bin-Meta':'false'}});return await r.json();}
+  catch(e){return null;}
+}
+async function jbSave(data){
+  try{await fetch(JB_URL,{method:'PUT',headers:{'Content-Type':'application/json','X-Master-Key':JB_KEY},body:JSON.stringify(data)});return true;}
+  catch(e){return false;}
+}
+async function saveAll(){lsSave('mhs_bk6',bookings);lsSave('mhs_cfg6',cfg);await jbSave({bookings:bookings,cfg:cfg});}
+async function saveCfgAll(){lsSave('mhs_cfg6',cfg);await jbSave({bookings:bookings,cfg:cfg});}
+
+function ge(id){return document.getElementById(id);}
+function pad(n){return String(n).padStart(2,'0');}
+function isoD(y,m,d){return y+'-'+pad(m+1)+'-'+pad(d);}
+function today(){var n=new Date();return isoD(n.getFullYear(),n.getMonth(),n.getDate());}
+function fmtD(s){if(!s)return'—';var p=s.split('-');return p[2]+' '+MONTHS[parseInt(p[1])-1]+' '+p[0];}
+function toM(t){var p=t.split(':');return parseInt(p[0])*60+parseInt(p[1]);}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');}
+
+function waIco(w,h){return '<svg width="'+w+'" height="'+h+'" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>';}
+
+function gcalUrl(b){
+  var svc=cfg.services.find(function(s){return s.id===b.svcId||s.name===b.service;})||{name:b.service||'Appointment',dur:60};
+  var dur=svc.dur||60;
+  var dp=b.date.split('-');var y=dp[0],mo=dp[1],day=dp[2];
+  var tp=(b.slot||'09:00').split(':');var hh=tp[0],mm=tp[1];
+  var startDt=y+mo+day+'T'+hh+mm+'00';
+  var eMin=parseInt(hh)*60+parseInt(mm)+dur+5;
+  var eH=Math.floor(eMin/60),eM=eMin%60;
+  var endDt=y+mo+day+'T'+pad(eH)+pad(eM)+'00';
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(svc.name+' — '+b.name)+'&dates='+startDt+'/'+endDt+'&details='+encodeURIComponent('Client: '+b.name+'\nPhone: '+(b.phone||'')+'\nEmail: '+(b.email||'')+'\nPrice: '+(svc.price||'')+(b.notes?'\nNotes: '+b.notes:''))+'&location='+encodeURIComponent('Manuela Hair Stylist');
+}
+
+function waUrl(b){
+  var svc=cfg.services.find(function(s){return s.id===b.svcId||s.name===b.service;})||{name:b.service||'—',price:b.price||'—'};
+  return 'https://wa.me/'+WA_NUM+'?text='
+    +'Hello! New booking at '+encodeURIComponent(SALON)+':%0A%0A'
+    +'%F0%9F%91%A4 *'+encodeURIComponent(b.name||'')+'*%0A'
+    +'%F0%9F%93%8B Service: '+encodeURIComponent(svc.name)+'%0A'
+    +'%F0%9F%93%85 Date: '+encodeURIComponent(fmtD(b.date))+'%0A'
+    +'%F0%9F%95%90 Time: '+encodeURIComponent(b.slot||'')+'%0A'
+    +'%F0%9F%92%B7 Price: '+encodeURIComponent(svc.price)+'%0A'
+    +'%F0%9F%93%9E Phone: '+encodeURIComponent(b.phone||'')+'%0A'
+    +'%F0%9F%93%A7 Email: '+encodeURIComponent(b.email||'')
+    +(b.notes&&b.notes.trim()?'%0A%F0%9F%93%9D Notes: '+encodeURIComponent(b.notes):'');
+}
+
+function setSyncState(s,msg){
+  var dot=ge('sdot'),txt=ge('stxt');
+  if(!dot||!txt)return;
+  dot.className='sdot '+s;
+  var map={ok:'Synced \u2713',loading:'Syncing\u2026',err:'Sync error'};
+  txt.textContent=msg||map[s]||'';
+}
+
+async function syncFromJB(){
+  setSyncState('loading');
+  var data=await jbGet();
+  if(data){
+    if(data.bookings)bookings=data.bookings;
+    if(data.cfg&&data.cfg.services){
+      cfg=data.cfg;
+      if(!cfg.schedule.blocked)cfg.schedule.blocked=[];
+      if(!cfg.accounts)cfg.accounts=JSON.parse(JSON.stringify(DEFAULT_CFG.accounts));
+      lsSave('mhs_cfg6',cfg);
+    }
+    lsSave('mhs_bk6',bookings);
+    setSyncState('ok');
+  }else{setSyncState('err');}
+  if(session)renderAppts();
+}
+
+function showPub(t){
+  ['book','chat','login'].forEach(function(x){ge('pub-'+x).style.display=t===x?'block':'none';});
+  ge('pub-tabs').querySelectorAll('.tab').forEach(function(el,i){el.className='tab'+(['book','chat','login'][i]===t?' on':'');});
+  if(t==='book')renderB1();
+  if(t==='chat')renderChat();
+  if(t==='login')renderLogin();
+}
+function showStaff(t){
+  ['appts','admin'].forEach(function(x){ge('st-'+x).style.display=t===x?'block':'none';});
+  ge('st-tabs').querySelectorAll('.tab').forEach(function(el,i){el.className='tab'+(['appts','admin'][i]===t?' on':'');});
+  if(t==='appts')renderAppts();
+  if(t==='admin')renderAdmin();
+}
+
+function renderLogin(){
+  ge('pub-login').innerHTML=
+    '<div class="lwrap"><div class="lcard">'
+    +'<div class="lcard-title">Welcome back</div>'
+    +'<div class="lcard-sub">Sign in to manage your salon</div>'
+    +'<div class="lerr" id="lerr">Incorrect username or password.</div>'
+    +'<div style="margin-bottom:10px"><div class="flbl">Username</div><input id="lu" placeholder="Enter username" onkeydown="if(event.key===\'Enter\')login()"></div>'
+    +'<div style="margin-bottom:1.25rem"><div class="flbl">Password</div><input id="lp" type="password" placeholder="Enter password" onkeydown="if(event.key===\'Enter\')login()"></div>'
+    +'<button class="btn btn-pink" style="width:100%;justify-content:center;margin-bottom:.75rem" onclick="login()">Sign in \u2192</button>'
+    +'<button class="btn btn-ghost" style="width:100%;justify-content:center;font-size:12px" onclick="showReset()">Forgot password?</button>'
+    +'</div></div>';
+}
+
+function showReset(){
+  ge('pub-login').innerHTML=
+    '<div class="lwrap"><div class="lcard">'
+    +'<div class="lcard-title">Reset password</div>'
+    +'<div class="lcard-sub">Enter your secret PIN to continue</div>'
+    +'<div class="lerr" id="rerr">Incorrect PIN or details.</div>'
+    +'<div class="lsuc" id="rsuc">Password updated successfully!</div>'
+    +'<div style="margin-bottom:10px"><div class="flbl">Username</div><input id="ru" placeholder="Username"></div>'
+    +'<div style="margin-bottom:10px"><div class="flbl">Secret PIN</div><input id="rpin" type="password" placeholder="Enter PIN"></div>'
+    +'<div style="margin-bottom:10px"><div class="flbl">New password</div><input id="rnp" type="password" placeholder="Min 6 characters"></div>'
+    +'<div style="margin-bottom:1.25rem"><div class="flbl">Confirm new password</div><input id="rnp2" type="password" placeholder="Confirm password"></div>'
+    +'<button class="btn btn-pink" style="width:100%;justify-content:center;margin-bottom:.75rem" onclick="doReset()">Reset password</button>'
+    +'<button class="btn btn-ghost" style="width:100%;justify-content:center;font-size:12px" onclick="renderLogin()">\u2190 Back to login</button>'
+    +'</div></div>';
+}
+
+async function doReset(){
+  var u=ge('ru').value.trim(),pin=ge('rpin').value,np=ge('rnp').value,np2=ge('rnp2').value;
+  var err=ge('rerr'),suc=ge('rsuc');
+  err.style.display='none';suc.style.display='none';
+  if(pin!==RESET_PIN){err.textContent='Incorrect PIN.';err.style.display='block';return;}
+  var acc=cfg.accounts.find(function(a){return a.u===u;});
+  if(!acc){err.textContent='Username not found.';err.style.display='block';return;}
+  if(!np||np.length<6){err.textContent='Password must be at least 6 characters.';err.style.display='block';return;}
+  if(np!==np2){err.textContent='Passwords do not match.';err.style.display='block';return;}
+  acc.p=np;
+  await saveCfgAll();
+  suc.style.display='block';
+  setTimeout(function(){renderLogin();},2000);
+}
+
+function login(){
+  var u=ge('lu').value.trim(),p=ge('lp').value;
+  var acc=cfg.accounts.find(function(a){return a.u===u&&a.p===p;});
+  if(!acc){ge('lerr').style.display='block';return;}
+  session=acc;
+  ge('pub').style.display='none';
+  ge('staff').style.display='block';
+  ge('u-name').textContent='Signed in as '+acc.name;
+  ge('u-badge').textContent=acc.role;
+  ge('u-badge').className='badge '+(acc.role==='owner'?'b-own':'b-sta');
+  showStaff('appts');
+  syncFromJB();
+  if(syncTimer)clearInterval(syncTimer);
+  syncTimer=setInterval(syncFromJB,30000);
+}
+
+function logout(){
+  session=null;
+  if(syncTimer){clearInterval(syncTimer);syncTimer=null;}
+  ge('staff').style.display='none';
+  ge('pub').style.display='block';
+  showPub('book');
+}
+
+function genSlots(date){
+  var dow=(new Date(date).getDay()+6)%7;
+  if(!cfg.schedule.days.includes(dow))return[];
+  var out=[],step=cfg.schedule.stepMin;
+  for(var h=cfg.schedule.startHour;h<cfg.schedule.endHour;h++)
+    for(var m=0;m<60;m+=step)
+      if(h*60+m+step<=cfg.schedule.endHour*60)out.push(pad(h)+':'+pad(m));
+  return out;
+}
+
+function slotFree(date,slot,dur){
+  if(cfg.schedule.blocked.includes(date+'|'+slot))return false;
+  // Block past slots for today
+  var td=today();
+  if(date===td){
+    var now=new Date();
+    var nowMin=now.getHours()*60+now.getMinutes();
+    var sMin2=toM(slot);
+    if(sMin2<=nowMin)return false;
+  }
+  var sMin=toM(slot);
+  var bksForDate=bookings.filter(function(b){return b.date===date;});
+  for(var i=0;i<bksForDate.length;i++){
+    var b=bksForDate[i];
+    var bMin=toM(b.slot||'00:00');
+    var bSvc=cfg.services.find(function(s){return s.id===b.svcId||s.name===b.service;});
+    var bDur=(bSvc?bSvc.dur:cfg.schedule.stepMin)+5;
+    if(sMin<bMin+bDur&&sMin+dur>bMin)return false;
+  }
+  if(sMin+dur>cfg.schedule.endHour*60)return false;
+  return true;
+}
+
+function stpr(cur){
+  return '<div class="stepper">'+['1 \u00b7 Service','2 \u00b7 Date & time','3 \u00b7 Details','4 \u00b7 Confirm'].map(function(s,i){
+    var n=i+1,cls=n<cur?'stp done':n===cur?'stp act':'stp';
+    return '<div class="'+cls+'">'+s+'</div>';
+  }).join('')+'</div>';
+}
+function srw(l,v){return '<div class="sr"><span>'+l+'</span><span>'+esc(String(v||''))+'</span></div>';}
+
+function renderB1(){
+  var cards=cfg.services.map(function(s,idx){
+    var isSelected=(bk.svcId!==null && String(bk.svcId)===String(s.id));
+    return '<div class="svc-card'+(isSelected?' sel':'')+'" onclick="pickSvc('+idx+')">'
+      +'<div class="svc-check"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>'
+      +'<div class="svc-nm">'+esc(s.name)+'</div>'
+      +'<div class="svc-dur">'+s.dur+' minutes</div>'
+      +'<div class="svc-line"></div>'
+      +'<div class="svc-pr">'+esc(s.price)+'</div>'
+      +'<button class="svc-book-btn" onclick="event.stopPropagation();bookSvc('+idx+')">Book →</button>'
+      +'</div>';
+  }).join('');
+  ge('pub-book').innerHTML=stpr(1)
+    +'<div class="lbl">Choose a service</div>'
+    +'<div class="svc-grid">'+cards+'</div>'
+    +'<button class="btn btn-pink" style="width:100%;justify-content:center" '+(bk.svcId?'':'disabled')+' onclick="bk.step=2;renderB2()">Continue</button>';
+}
+
+function pickSvc(idx){
+  bk.svcId=cfg.services[idx].id;
+  renderB1();
+}
+
+function bookSvc(idx){
+  bk=newBk();
+  bk.svcId=cfg.services[idx].id;
+  bk.step=2;
+  renderB2();
+}
+
+function renderB2(){
+  var svc=cfg.services.find(function(s){return s.id===bk.svcId;});
+  ge('pub-book').innerHTML=stpr(2)+calHtml('bk')
+    +(bk.date?'<div class="lbl" style="margin-top:.75rem">Available times \u2014 '+fmtD(bk.date)+'</div>'+slotsHtml(svc):'')
+    +'<div style="display:flex;gap:8px;margin-top:.75rem">'
+    +'<button class="btn btn-ghost" onclick="bk.step=1;renderB1()">\u2190 Back</button>'
+    +'<button class="btn btn-pink" style="flex:1;justify-content:center" '+(bk.date&&bk.slot?'':'disabled')+' onclick="bk.step=3;renderB3()">Continue \u2192</button></div>';
+}
+
+function renderB3(){
+  ge('pub-book').innerHTML=stpr(3)
+    +'<div class="card">'
+    +'<div class="fg"><div><div class="flbl">Full name *</div><input id="b-nm" value="'+esc(bk.name)+'" placeholder="Jane Smith"></div>'
+    +'<div><div class="flbl">Phone *</div><input id="b-ph" value="'+esc(bk.phone)+'" placeholder="07xxx xxxxxx" type="tel"></div></div>'
+    +'<div class="fg full"><div class="flbl">Email address *</div><input id="b-em" value="'+esc(bk.email)+'" placeholder="jane@email.com" type="email"></div>'
+    +'<div class="fg full"><div class="flbl">Notes for stylist (optional)</div><textarea id="b-nt" placeholder="e.g. allergies, colour references\u2026">'+esc(bk.notes)+'</textarea></div>'
+    +'</div>'
+    +'<div style="display:flex;gap:8px">'
+    +'<button class="btn btn-ghost" onclick="bk.step=2;renderB2()">\u2190 Back</button>'
+    +'<button class="btn btn-pink" style="flex:1;justify-content:center" onclick="saveDetails()">Continue \u2192</button></div>';
+}
+
+function renderB4(){
+  var svc=cfg.services.find(function(s){return s.id===bk.svcId;});
+  ge('pub-book').innerHTML=stpr(4)
+    +'<div class="lbl">Booking summary</div>'
+    +'<div class="card">'
+    +srw('Service',svc?svc.name:'—')+srw('Duration',svc?svc.dur+' min':'—')+srw('Price',svc?svc.price:'—')
+    +srw('Date',fmtD(bk.date))+srw('Time',bk.slot)+srw('Name',bk.name)+srw('Email',bk.email)+srw('Phone',bk.phone)
+    +(bk.notes?srw('Notes',bk.notes):'')
+    +'</div>'
+    +'<p style="font-size:12px;color:#78716c;margin-bottom:.75rem">To change or cancel, call <strong>07508 872237</strong> or email <strong>lory1man@yahoo.com</strong></p>'
+    +'<div style="display:flex;gap:8px">'
+    +'<button class="btn btn-ghost" onclick="bk.step=3;renderB3()">\u2190 Back</button>'
+    +'<button class="btn btn-pink" style="flex:1;justify-content:center" onclick="confirmBk()">Confirm booking</button></div>';
+}
+
+async function confirmBk(){
+  var svc=cfg.services.find(function(s){return s.id===bk.svcId;});
+  var dur=svc?svc.dur:cfg.schedule.stepMin;
+  if(dur>0&&!slotFree(bk.date,bk.slot,dur)){
+    alert('Sorry, this time slot has just been taken. Please choose another time.');
+    bk.slot=null;renderB2();return;
+  }
+  var entry={
+    id:Date.now(),svcId:bk.svcId,service:svc?svc.name:'—',price:svc?svc.price:'—',
+    date:bk.date,slot:bk.slot,name:bk.name,email:bk.email,phone:bk.phone,
+    notes:bk.notes||'',bookedAt:new Date().toISOString()
+  };
+  bookings.push(entry);
+  lsSave('mhs_bk6',bookings);
+  await saveAll();
+  var wl=waUrl(entry);
+  // Auto-open WhatsApp to notify Manuela immediately
+  setTimeout(function(){ window.open(wl,'_blank'); }, 800);
+  var fn=bk.name.split(' ')[0];
+  var savedSvc=svc;
+  bk=newBk();
+  ge('pub-book').innerHTML=
+    '<div style="text-align:center;padding:2rem 0 1.5rem">'
+    +'<div class="success-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>'
+    +'<div style="font-family:var(--fd);font-size:24px;font-weight:400;color:#1c1917;margin-bottom:.4rem">Booking confirmed!</div>'
+    +'<div style="font-size:13px;color:#78716c;margin-bottom:1.5rem">Thank you, '+esc(fn)+'. We look forward to seeing you.</div>'
+    +'</div>'
+    +'<div class="card" style="max-width:380px;margin:0 auto 1rem">'
+    +srw('Service',savedSvc?savedSvc.name:'—')+srw('Date',fmtD(entry.date))+srw('Time',entry.slot)+srw('Price',savedSvc?savedSvc.price:'—')
+    +'</div>'
+    +'<div style="max-width:380px;margin:0 auto 1rem;background:#f9f6f2;border:1px solid #e8d5c4;border-radius:12px;padding:1rem">'    +'<div style="font-size:11px;font-weight:700;color:#7A5F56;text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px;text-align:center">📲 Notify Manuela to confirm your slot</div>'    +'<div style="display:flex;flex-direction:column;gap:8px">'    +'<a href="'+wl+'" target="_blank" style="text-decoration:none"><button class="btn btn-wa2" style="width:100%;justify-content:center;gap:8px">'+waIco(17,17)+' Send via WhatsApp</button></a>'    +'<a href="sms:+447508872237?body='+encodeURIComponent('New booking at Manuela:\n'+entry.name+'\nService: '+(savedSvc?savedSvc.name:'')+'\nDate: '+fmtD(entry.date)+'\nTime: '+entry.slot+'\nPhone: '+entry.phone)+'" style="text-decoration:none"><button class="btn" style="width:100%;justify-content:center;gap:8px;background:linear-gradient(135deg,#C4795D,#a85e45);color:#fff;border:none;box-shadow:0 4px 14px rgba(196,121,93,.3)">📱 Send via SMS</button></a>'    +'<a href="mailto:lory1man@yahoo.com?subject='+encodeURIComponent('New Booking – '+entry.name)+'&body='+encodeURIComponent('Hello Manuela,\n\nNew booking:\nClient: '+entry.name+'\nPhone: '+entry.phone+'\nEmail: '+entry.email+'\nService: '+(savedSvc?savedSvc.name:'')+'\nDate: '+fmtD(entry.date)+'\nTime: '+entry.slot+'\nPrice: '+(savedSvc?savedSvc.price:'')+(entry.notes?'\nNotes: '+entry.notes:''))+'" style="text-decoration:none"><button class="btn" style="width:100%;justify-content:center;gap:8px;background:linear-gradient(135deg,#1E1209,#3d2614);color:#fff;border:none;box-shadow:0 4px 14px rgba(30,18,9,.3)">✉️ Send via Email</button></a>'    +'</div>'    +'<p style="font-size:11px;color:#a8a29e;text-align:center;margin-top:.6rem">All messages are pre-filled with your booking details.</p>'    +'</div>'+'<div style="max-width:380px;margin:0 auto .75rem"><a href="'+gcalUrl(entry)+'" target="_blank" style="text-decoration:none"><button class="btn" style="width:100%;justify-content:center;background:linear-gradient(135deg,#4285f4,#1a73e8);color:#fff;border:none;box-shadow:0 4px 14px rgba(66,133,244,.3)"><svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h5v5H7z"/></svg> Add to Google Calendar</button></a></div>'
+    +'<div style="text-align:center;max-width:380px;margin:0 auto 1rem">'
+    +'<button class="btn btn-ghost" style="width:100%;justify-content:center" onclick="showPub(\'book\')">Book another appointment</button></div>';
+}
+
+function saveDetails(){
+  var n=ge('b-nm').value.trim(),e=ge('b-em').value.trim(),p=ge('b-ph').value.trim(),nt=ge('b-nt').value.trim();
+  if(!n||!e||!p){alert('Please fill in your name, email and phone number.');return;}
+  bk.name=n;bk.email=e;bk.phone=p;bk.notes=nt;bk.step=4;renderB4();
+}
+
+function calHtml(ctx){
+  var isBook=ctx==='bk';
+  var y=isBook?bk.cy:aCal.y,m=isBook?bk.cm:aCal.m;
+  var prev=isBook
+    ?'bk.cm--;if(bk.cm<0){bk.cm=11;bk.cy--;}bk.date=null;bk.slot=null;renderB2()'
+    :'aCal.m--;if(aCal.m<0){aCal.m=11;aCal.y--;}aCal.sel=null;renderAdmin()';
+  var next=isBook
+    ?'bk.cm++;if(bk.cm>11){bk.cm=0;bk.cy++;}bk.date=null;bk.slot=null;renderB2()'
+    :'aCal.m++;if(aCal.m>11){aCal.m=0;aCal.y++;}aCal.sel=null;renderAdmin()';
+  var first=(new Date(y,m,1).getDay()+6)%7,dim=new Date(y,m+1,0).getDate(),td=today();
+  var cells='';
+  DAYS_S.forEach(function(d){cells+='<div class="cdn">'+d+'</div>';});
+  for(var i=0;i<first;i++)cells+='<div class="cd empty"></div>';
+  for(var d=1;d<=dim;d++){
+    var ds=isoD(y,m,d);
+    var dow=(new Date(ds).getDay()+6)%7;
+    var off=!cfg.schedule.days.includes(dow);
+    // Mark today as past if current time is past endHour
+    var now=new Date();
+    var todayPastClose=(ds===td&&now.getHours()>=cfg.schedule.endHour);
+    var past=ds<td||todayPastClose;
+    var sel=(isBook?bk.date:aCal.sel)===ds;
+    var hasB=bookings.some(function(b){return b.date===ds;});
+    var cls=['cd',off||past?'off past':'',sel?'sel':'',hasB&&!past&&!off?'hasb':'',ds===td?'today':''].filter(function(c){return c&&c.trim();}).join(' ');
+    var fn=isBook?'pickDay(\''+ds+'\')':'pickADay(\''+ds+'\')';
+    cells+='<div class="'+cls+'" onclick="'+fn+'">'+d+'</div>';
+  }
+  return'<div class="cal-nav"><button class="btn btn-ghost btn-sm" onclick="'+prev+'">\u2039</button><span class="cal-nav-month">'+MONTHS[m]+' '+y+'</span><button class="btn btn-ghost btn-sm" onclick="'+next+'">\u203a</button></div><div class="cgrid">'+cells+'</div>';
+}
+
+function slotsHtml(svc){
+  var dur=svc?svc.dur:cfg.schedule.stepMin;
+  if(dur===0)dur=cfg.schedule.stepMin;
+  var slots=genSlots(bk.date);
+  if(!slots.length)return'<p style="font-size:13px;color:#a8a29e;padding:.5rem 0">Salon is closed on this day.</p>';
+  var chips=slots.map(function(sl){
+    var free=slotFree(bk.date,sl,dur),s=bk.slot===sl;
+    return'<div class="slot'+(s?' sel':free?'':' na')+'" '+(free?'onclick="pickSlot(\''+sl+'\')"':'')+'>'+sl+'</div>';
+  }).join('');
+  return'<div class="leg"><div class="li"><div class="ld" style="background:#fce7f3;border:1.5px solid #fbcfe8"></div>available</div>'
+    +'<div class="li"><div class="ld" style="background:#f5f5f4;border:1.5px solid #e7e5e4"></div>unavailable</div></div>'
+    +'<div class="sgrid">'+chips+'</div>';
+}
+
+function pickDay(ds){
+  var dow=(new Date(ds).getDay()+6)%7;
+  if(!cfg.schedule.days.includes(dow)||ds<today())return;
+  bk.date=ds;bk.slot=null;renderB2();
+}
+function pickSlot(s){bk.slot=s;renderB2();}
+
+function renderChat(){
+  if(!chatHistory.length)chatHistory=[{r:'s',t:'Hello! Welcome to '+SALON+'. How can I help you today?'}];
+  var msgs=chatHistory.map(function(m){return'<div class="cmsg '+(m.r==='s'?'ms':'mu')+'">'+m.t+'</div>';}).join('');
+  ge('pub-chat').innerHTML=
+    '<div class="card"><div class="cmsgs" id="cmsgs">'+msgs+'</div></div>'
+    +'<div style="display:flex;gap:8px;margin-top:.75rem">'
+    +'<input id="cinp" placeholder="Type your message\u2026" '+(chatBusy?'disabled':'')+' onkeydown="if(event.key===\'Enter\'&&!event.shiftKey){sendChat();event.preventDefault()}">'
+    +'<button class="btn btn-pink" onclick="sendChat()" '+(chatBusy?'disabled':'')+'>'+(chatBusy?'\u2026':'Send')+'</button></div>'
+    +'<div class="crow" style="margin-top:1rem;justify-content:flex-start">'
+    +'<a class="cbtn" href="tel:07508872237"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.61 4.38 2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.15 6.15l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 17z"/></svg>Call</a>'
+    +'<a class="cbtn" href="sms:07508872237"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>SMS</a>'
+    +'<a class="cbtn wa" href="https://wa.me/447508872237" target="_blank"><svg width="13" height="13" viewBox="0 0 24 24" fill="#16a34a"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>WhatsApp</a>'
+    +'</div>';
+  var cm=ge('cmsgs');if(cm)cm.scrollTop=cm.scrollHeight;
+}
+
+async function sendChat(){
+  var inp=ge('cinp'),txt=inp?inp.value.trim():'';
+  if(!txt||chatBusy)return;
+  chatBusy=true;chatHistory.push({r:'u',t:txt});renderChat();
+  var svcList=cfg.services.filter(function(s){return s.dur>0&&s.price!=='—'&&s.price!=='0'&&s.price!==0;}).map(function(s){return'- '+s.name+': '+s.dur+' min, '+s.price;}).join('\n');
+  var daysOpen=cfg.schedule.days.map(function(i){return DAYS_F[i];}).join(', ');
+  var sys='You are a friendly receptionist for '+SALON+' in the UK. Warm British English. Under 80 words.\n'
+    +'Contact: 07508 872237, lory1man@yahoo.com, manuelahairstylist.co.uk\n'
+    +'Open: '+daysOpen+', '+cfg.schedule.startHour+':00\u2013'+cfg.schedule.endHour+':00\n'
+    +'Services:\n'+svcList+'\nFor bookings direct to the "Book appointment" tab. Never invent info. Note: all colour services require a patch test 48 hours prior.';
+  var msgs=chatHistory.slice(0,-1).map(function(m){return{role:m.r==='s'?'assistant':'user',content:m.t};});
+  msgs.push({role:'user',content:txt});
+  try{
+    var res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:sys,messages:msgs})});
+    var data=await res.json();
+    chatHistory.push({r:'s',t:data.content&&data.content[0]?data.content[0].text:'Sorry, please call 07508 872237.'});
+  }catch(e){chatHistory.push({r:'s',t:'Sorry, something went wrong. Please call 07508 872237.'});}
+  chatBusy=false;renderChat();
+}
+
+function renderAppts(){
+  var p=ge('st-appts');if(!p)return;
+  var td=today();
+  var sorted=bookings.slice().sort(function(a,b){return(a.date+a.slot)<(b.date+b.slot)?-1:1;});
+  if(!sorted.length){
+    p.innerHTML='<div class="empty">No appointments yet.<br>They will appear here as clients book online.<br><br><button class="btn btn-ghost btn-sm" onclick="syncFromJB()">\u21bb Refresh</button></div>';
+    return;
+  }
+  var rows=sorted.map(function(b,i){
+    var past=b.date<td,wl=waUrl(b);
+    return'<div class="brow">'
+      +'<div style="flex:1;min-width:0">'
+      +'<div class="bnm">'+esc(b.name)+'</div>'
+      +'<div class="bmeta">'+fmtD(b.date)+' \u00b7 '+b.slot+' \u00b7 '+esc(b.service||'—')+'</div>'
+      +'<div class="bmeta">'+esc(b.email||'')+' \u00b7 '+esc(b.phone||'')+'</div>'
+      +(b.notes&&b.notes.trim()?'<div class="bmeta" style="font-style:italic">"'+esc(b.notes)+'"</div>':'')
+      +'</div>'
+      +'<div style="display:flex;flex-direction:column;gap:5px;align-items:flex-end;flex-shrink:0">'
+      +'<span class="badge '+(past?'b-past':'b-ok')+'">'+(past?'past':'upcoming')+'</span>'
+      +'<a href="'+wl+'" target="_blank" style="text-decoration:none"><button class="btn btn-sm" style="background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;border:none;box-shadow:0 2px 8px rgba(34,197,94,.3);display:flex;align-items:center;gap:4px;border-radius:50px">'+waIco(12,12)+' WhatsApp</button></a>'
+      +'<a href="'+gcalUrl(b)+'" target="_blank" style="text-decoration:none"><button class="btn btn-sm" style="background:linear-gradient(135deg,#4285f4,#1a73e8);color:#fff;border:none;display:flex;align-items:center;gap:4px;border-radius:50px"><svg width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"white\"><path d=\"M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h5v5H7z\"/></svg> Calendar</button></a>'
+      +'<a href="tel:'+(b.phone||'')+'" style="text-decoration:none"><button class="btn btn-ghost btn-sm">\uD83D\uDCDE Call</button></a>'
+      +'<button class="btn btn-del btn-sm" onclick="delBk('+b.id+')">\u2715 Cancel</button>'
+      +'</div></div>';
+  }).join('');
+  p.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem">'
+    +'<div class="lbl" style="margin:0">'+sorted.length+' appointment'+(sorted.length!==1?'s':'')+'</div>'
+    +'<button class="btn btn-ghost btn-sm" onclick="syncFromJB()">\u21bb Refresh</button></div>'
+    +'<div class="card" style="padding:.75rem 1rem">'+rows+'</div>';
+}
+
+async function delBk(id){
+  if(!confirm('Cancel this booking?'))return;
+  bookings=bookings.filter(function(b){return b.id!==id;});await saveAll();renderAppts();
+}
+
+function showSaved(){
+  var el=ge('saved-badge');if(!el)return;
+  el.style.display='inline-block';
+  clearTimeout(window._st);
+  window._st=setTimeout(function(){var e=ge('saved-badge');if(e)e.style.display='none';},2000);
+}
+
+function renderAdmin(){
+  var p=ge('st-admin');if(!p)return;
+  var isOwner=session&&session.role==='owner';
+  if(!isOwner){
+    p.innerHTML='<div class="notice">Staff access \u2014 services and schedule can only be edited by the owner (Silviu).</div>'
+      +'<div class="lbl">Block / unblock time slots</div><div class="card">'+adminCalHtml()+'</div>';
+    return;
+  }
+  var svcRows=cfg.services.map(function(s,i){
+    return'<div class="asvc">'
+      +'<input style="flex:1;min-width:80px" value="'+esc(s.name)+'" onchange="cfg.services['+i+'].name=this.value;saveCfgAll();showSaved()">'
+      +'<input type="number" min="0" max="480" value="'+s.dur+'" style="width:58px" onchange="cfg.services['+i+'].dur=+this.value;saveCfgAll();showSaved()">'
+      +'<span style="font-size:12px;color:#a8a29e">min</span>'
+      +'<input value="'+esc(s.price)+'" style="width:65px" onchange="cfg.services['+i+'].price=this.value;saveCfgAll();showSaved()">'
+      +'<button class="btn btn-del btn-sm" onclick="delSvc('+i+')">\u2715</button>'
+      +'</div>';
+  }).join('');
+  var dChips=DAYS_S.map(function(d,i){
+    return'<div class="dchip'+(cfg.schedule.days.includes(i)?' on':'')+'" onclick="togDay('+i+')">'+d+'</div>';
+  }).join('');
+  var pwSection='<div class="lbl" style="margin-top:1rem">Change passwords <span class="saved-badge" id="saved-badge">\u2713 Saved</span></div>'
+    +'<div class="card">'
+    +'<div style="margin-bottom:10px"><div class="flbl">Account</div>'
+    +'<select id="pw-acc">'
+    +cfg.accounts.map(function(a,i){return'<option value="'+i+'">'+esc(a.name)+' ('+esc(a.u)+')</option>';}).join('')
+    +'</select></div>'
+    +'<div class="fg"><div><div class="flbl">New password</div><input id="pw-new" type="password" placeholder="Min 6 characters"></div>'
+    +'<div><div class="flbl">Confirm</div><input id="pw-con" type="password" placeholder="Confirm"></div></div>'
+    +'<button class="btn btn-pink btn-sm" onclick="changePassword()">Update password</button>'
+    +'</div>';
+  p.innerHTML=
+    '<div class="lbl">Services &amp; pricing</div>'
+    +'<div class="card" style="padding:.75rem 1rem;max-height:400px;overflow-y:auto">'+(svcRows||'<div class="empty">No services.</div>')
+    +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:.75rem;padding-top:.75rem;border-top:1px solid #fff1f5">'
+    +'<input id="ns-nm" placeholder="Service name" style="flex:2;min-width:100px">'
+    +'<input id="ns-d" type="number" value="60" placeholder="Min" style="width:58px">'
+    +'<input id="ns-p" placeholder="\u00a30" style="width:62px">'
+    +'<button class="btn btn-pink btn-sm" onclick="addSvc()">+ Add</button></div></div>'
+    +'<div class="lbl">Working days</div>'
+    +'<div class="card"><div class="dchips">'+dChips+'</div></div>'
+    +'<div class="lbl">Opening hours &amp; slot interval</div>'
+    +'<div class="card">'
+    +'<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px">'
+    +'<label style="font-size:12px;color:#78716c">Opens</label>'
+    +'<input type="number" min="0" max="23" value="'+cfg.schedule.startHour+'" style="width:60px" onchange="cfg.schedule.startHour=+this.value;saveCfgAll();showSaved();renderAdmin()">'
+    +'<span style="font-size:12px;color:#78716c">:00 &nbsp;Closes</span>'
+    +'<input type="number" min="1" max="24" value="'+cfg.schedule.endHour+'" style="width:60px" onchange="cfg.schedule.endHour=+this.value;saveCfgAll();showSaved();renderAdmin()">'
+    +'<span style="font-size:12px;color:#78716c">:00</span></div>'
+    +'<div style="display:flex;gap:8px;align-items:center"><label style="font-size:12px;color:#78716c">Slot every</label>'
+    +'<select style="width:130px" onchange="cfg.schedule.stepMin=+this.value;saveCfgAll();showSaved();renderAdmin()">'
+    +[15,20,30,45,60,90,120].map(function(v){return'<option value="'+v+'"'+(cfg.schedule.stepMin===v?' selected':'')+'>'+v+' minutes</option>';}).join('')
+    +'</select></div></div>'
+    +'<div class="lbl">Block / unblock time slots</div>'
+    +'<div class="card">'+adminCalHtml()+'</div>'
+    +pwSection
+    +'<p style="font-size:11px;color:#a8a29e;text-align:center;margin-bottom:1rem;margin-top:.5rem">\u2713 All changes saved to cloud automatically.</p>';
+}
+
+async function changePassword(){
+  var idx=+ge('pw-acc').value;
+  var np=ge('pw-new').value,nc=ge('pw-con').value;
+  if(!np||np.length<6){alert('Password must be at least 6 characters.');return;}
+  if(np!==nc){alert('Passwords do not match.');return;}
+  cfg.accounts[idx].p=np;
+  await saveCfgAll();showSaved();
+  ge('pw-new').value='';ge('pw-con').value='';
+  alert('Password updated successfully!');
+}
+
+function adminCalHtml(){
+  var ds=aCal.sel;
+  var dow=ds?new Date(ds).getDay():-1;
+  var isDayOff=ds&&!cfg.schedule.days.includes(dow);
+  var dayFullyBlocked=ds&&cfg.schedule.blocked.includes('day|'+ds);
+
+  // Slots section
+  var slotsSection='';
+  if(!ds){
+    slotsSection='<div style="padding:1rem;text-align:center;color:#a8a29e;font-size:13px">👆 Click a date on the calendar to manage its slots</div>';
+  } else {
+    var d=new Date(ds);
+    var dayName=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getDay()];
+    var slots=[];
+    var step=cfg.schedule.stepMin;
+    for(var h=cfg.schedule.startHour;h<cfg.schedule.endHour;h++)
+      for(var m=0;m<60;m+=step)
+        if(h*60+m+step<=cfg.schedule.endHour*60)slots.push(pad(h)+':'+pad(m));
+
+    var dayBlockBtn='';
+    if(isDayOff){
+      dayBlockBtn='<div style="padding:.75rem 1rem;background:#fff1f5;border-bottom:1px solid #fecdd9;display:flex;align-items:center;justify-content:space-between">'        +'<span style="font-size:13px;font-weight:600;color:#be185d">'+dayName+' '+ds+' — ⛔ Day Off (closed)</span>'        +'<button onclick="togDayOff('+d.getDay()+')" style="padding:5px 12px;background:#ec4899;color:#fff;border:none;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer">Open this day</button>'        +'</div>';
+    } else if(dayFullyBlocked){
+      dayBlockBtn='<div style="padding:.75rem 1rem;background:#fff1f5;border-bottom:1px solid #fecdd9;display:flex;align-items:center;justify-content:space-between">'        +'<span style="font-size:13px;font-weight:600;color:#be185d">'+dayName+' '+ds+' — 🔴 Fully blocked</span>'        +'<button onclick="togFullDay(\''+ds+'\')" style="padding:5px 12px;background:#22c55e;color:#fff;border:none;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer">Unblock all</button>'        +'</div>';
+    } else {
+      dayBlockBtn='<div style="padding:.75rem 1rem;background:#f9fafb;border-bottom:1px solid #e7e5e4;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">'        +'<span style="font-size:13px;font-weight:600;color:#1c1917">'+dayName+', '+ds+'</span>'        +'<div style="display:flex;gap:6px">'        +'<button onclick="togFullDay(\''+ds+'\')" style="padding:5px 12px;background:#be185d;color:#fff;border:none;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer">🔴 Block entire day</button>'        +'<button onclick="unblockAll(\''+ds+'\')" style="padding:5px 12px;background:#22c55e;color:#fff;border:none;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer">✅ Unblock all</button>'        +'</div></div>';
+    }
+
+    if(isDayOff||dayFullyBlocked){
+      slotsSection=dayBlockBtn;
+    } else {
+      var chips=slots.map(function(sl){
+        var key=ds+'|'+sl;
+        var blk=cfg.schedule.blocked.includes(key);
+        var bked=bookings.find(function(b){return b.date===ds&&b.slot===sl;});
+        var bg=bked?'#fffbeb':blk?'#fff1f5':'#fff';
+        var border=bked?'#fde68a':blk?'#fecdd9':'#e7e5e4';
+        var color=bked?'#b45309':blk?'#be185d':'#44403c';
+        var label=bked?sl+' 👤':blk?sl+' 🔒':sl;
+        var fn=bked?'':' onclick="togBlock(\''+key+'\')"';
+        return'<button'+fn+' title="'+(bked?'Booked by '+esc(bked.name):blk?'Blocked — click to unblock':'Free — click to block')+'"'          +' style="padding:7px 10px;border-radius:7px;border:1.5px solid '+border+';background:'+bg+';color:'+color+';font-size:12px;font-weight:700;cursor:'+(bked?'default':'pointer')+';transition:all .15s">'          +label+'</button>';
+      }).join('');
+
+      slotsSection=dayBlockBtn        +'<div style="padding:.75rem 1rem">'        +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:11px;color:#78716c">'        +'<span style="display:flex;align-items:center;gap:4px"><span style="width:12px;height:12px;border-radius:3px;background:#fff;border:1.5px solid #e7e5e4;display:inline-block"></span>Free (click to block)</span>'        +'<span style="display:flex;align-items:center;gap:4px"><span style="width:12px;height:12px;border-radius:3px;background:#fff1f5;border:1.5px solid #fecdd9;display:inline-block"></span>Blocked (click to unblock)</span>'        +'<span style="display:flex;align-items:center;gap:4px"><span style="width:12px;height:12px;border-radius:3px;background:#fffbeb;border:1.5px solid #fde68a;display:inline-block"></span>Booked</span>'        +'</div>'        +'<div style="display:flex;flex-wrap:wrap;gap:6px">'+chips+'</div>'        +'</div>';
+    }
+  }
+  return '<div style="padding:.75rem 1rem">'+calHtml('ac')+'</div>'+slotsSection;
+}
+function pickADay(ds){aCal.sel=aCal.sel===ds?null:ds;renderAdmin();}
+async function togBlock(key){
+  var i=cfg.schedule.blocked.indexOf(key);
+  if(i>=0)cfg.schedule.blocked.splice(i,1);else cfg.schedule.blocked.push(key);
+  await saveCfgAll();showSaved();renderAdmin();
+}
+
+async function togFullDay(ds){
+  // Block entire day — add 'day|ds' marker and all slots
+  var key='day|'+ds;
+  if(cfg.schedule.blocked.includes(key)){
+    // unblock
+    cfg.schedule.blocked=cfg.schedule.blocked.filter(function(k){return k!==key;});
+  } else {
+    // block all slots for this day + day marker
+    var step=cfg.schedule.stepMin;
+    for(var h=cfg.schedule.startHour;h<cfg.schedule.endHour;h++)
+      for(var m=0;m<60;m+=step)
+        if(h*60+m+step<=cfg.schedule.endHour*60){
+          var slotKey=ds+'|'+pad(h)+':'+pad(m);
+          if(!cfg.schedule.blocked.includes(slotKey))cfg.schedule.blocked.push(slotKey);
+        }
+    cfg.schedule.blocked.push(key);
+  }
+  await saveCfgAll();showSaved();renderAdmin();
+}
+
+async function unblockAll(ds){
+  cfg.schedule.blocked=cfg.schedule.blocked.filter(function(k){return k.indexOf(ds+'|')!==0&&k!=='day|'+ds;});
+  await saveCfgAll();showSaved();renderAdmin();
+}
+
+async function togDayOff(dow){
+  var idx=cfg.schedule.days.indexOf(dow);
+  if(idx>=0)cfg.schedule.days.splice(idx,1);
+  else{cfg.schedule.days.push(dow);cfg.schedule.days.sort();}
+  await saveCfgAll();showSaved();renderAdmin();
+}
+async function togDay(i){
+  var idx=cfg.schedule.days.indexOf(i);
+  if(idx>=0)cfg.schedule.days.splice(idx,1);else{cfg.schedule.days.push(i);cfg.schedule.days.sort();}
+  await saveCfgAll();showSaved();renderAdmin();
+}
+async function addSvc(){
+  var n=ge('ns-nm').value.trim(),d=+ge('ns-d').value||60,pr=ge('ns-p').value.trim()||'—';
+  if(!n){alert('Please enter a service name.');return;}
+  cfg.services.push({id:Date.now(),name:n,dur:d,price:pr});
+  await saveCfgAll();showSaved();renderAdmin();
+}
+async function delSvc(i){
+  if(!confirm('Remove "'+cfg.services[i].name+'"?'))return;
+  cfg.services.splice(i,1);await saveCfgAll();showSaved();renderAdmin();
+}
+
+// Load from JSONBin first, then render
+var spinStyle=document.createElement('style');
+spinStyle.textContent='@keyframes spin{to{transform:rotate(360deg)}}';
+document.head.appendChild(spinStyle);
+
+document.getElementById('pub-book').innerHTML='<div style="text-align:center;padding:3rem 1rem">'
+  +'<div style="width:32px;height:32px;border:3px solid #fce7f3;border-top-color:#ec4899;border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 1rem"></div>'
+  +'<div style="font-size:13px;color:#a8a29e">Loading…</div>'
+  +'</div>';
+
+(async function init(){
+  try{
+    var data=await jbGet();
+    if(data){
+      if(data.bookings){bookings=data.bookings;lsSave('mhs_bk5',bookings);}
+      if(data.cfg&&data.cfg.services){
+        cfg=data.cfg;
+        if(!cfg.schedule.blocked)cfg.schedule.blocked=[];
+        if(!cfg.accounts)cfg.accounts=JSON.parse(JSON.stringify(DEFAULT_CFG.accounts));
+        lsSave('mhs_cfg5',cfg);
+      }
+    }
+  }catch(e){}
+  showPub('book');
+})();
+
+</script>
+</body>
+</html>
